@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:zoigl_zeit/ics.dart';
 import 'package:zoigl_zeit/main.dart';
 import 'package:zoigl_zeit/stube_detail_page.dart';
 
@@ -349,4 +351,96 @@ void main() {
     expect(find.byType(ZoiglStubeDetailPage), findsOneWidget);
     expect(find.textContaining('Nächste Termine'), findsOneWidget);
   });
+
+  group('ICS-Export', () {
+    final event = ZoiglEvent.fromCsvLine(
+      '2027-01-08;2027-01-12;08.01.-12.01.;Fr - Di;Zum Waldhauser;'
+      'Neustadt/WN;Stärke antrinken;ab 11:00 Uhr',
+    );
+    final ics = buildIcs(
+      event,
+      adresse: 'Freyung 26, 92660 Neustadt a.d. Waldnaab',
+      homepage: 'https://zum-waldhauser.de/',
+      position: const LatLng(49.72938, 12.1673),
+      now: DateTime.utc(2026, 12, 1, 9, 30),
+    );
+    final zeilen = ics.split('\r\n');
+
+    test('ganztägig über alle Ausschanktage, Ende exklusiv', () {
+      expect(zeilen, contains('DTSTART;VALUE=DATE:20270108'));
+      expect(zeilen, contains('DTEND;VALUE=DATE:20270113'));
+    });
+
+    test('Ende über Monats- und Jahresgrenze', () {
+      final silvester = ZoiglEvent.fromCsvLine(
+        '2027-12-31;2027-12-31;31.12.;Fr;Beim Deinzer;Plößberg;',
+      );
+      expect(buildIcs(silvester), contains('DTEND;VALUE=DATE:20280101'));
+    });
+
+    test('Titel, Ort, Koordinaten und Beschreibung', () {
+      final entfaltet = ics.replaceAll('\r\n ', '');
+      expect(entfaltet, contains('SUMMARY:Zoigl: Zum Waldhauser (Neustadt/WN)'));
+      expect(
+        entfaltet,
+        contains(r'LOCATION:Freyung 26\, 92660 Neustadt a.d. Waldnaab'),
+      );
+      expect(entfaltet, contains('GEO:49.72938;12.16730'));
+      expect(entfaltet, contains(r'Anlass: Stärke antrinken\n'));
+      expect(entfaltet, contains('Öffnungszeiten: ab 11:00 Uhr'));
+      expect(entfaltet, contains('URL:https://zum-waldhauser.de/'));
+    });
+
+    test('gleicher Termin ergibt gleiche UID', () {
+      final uid = zeilen.firstWhere((z) => z.startsWith('UID:'));
+      expect(uid, 'UID:20270108-zum-waldhauser-neustadt-wn@zoiglzeit.grafm.net');
+      expect(buildIcs(event), contains(uid));
+    });
+
+    test('Rahmen, CRLF und Zeilen höchstens 75 Bytes', () {
+      expect(zeilen.first, 'BEGIN:VCALENDAR');
+      expect(ics.endsWith('END:VCALENDAR\r\n'), isTrue);
+      expect(ics.replaceAll('\r\n', '').contains('\n'), isFalse);
+      for (final z in zeilen) {
+        expect(z.codeUnits.isEmpty || utf8Laenge(z) <= 75, isTrue, reason: z);
+      }
+    });
+
+    test('Dateiname', () {
+      expect(icsDateiname(event), 'zoigl-zum-waldhauser-2027-01-08.ics');
+    });
+
+    test('Begleittext für Messenger', () {
+      final text = icsBegleittext(
+        event,
+        adresse: 'Freyung 26, 92660 Neustadt a.d. Waldnaab',
+        homepage: 'https://zum-waldhauser.de/',
+      );
+      expect(text, startsWith('🍺 Zoigl: Zum Waldhauser (Neustadt/WN)\n'));
+      expect(text, contains('📅 Fr 08.01. – Di 12.01.2027'));
+      expect(text, contains('🎉 Stärke antrinken'));
+      expect(text, contains('🕒 ab 11:00 Uhr'));
+      expect(text, contains('📍 Freyung 26, 92660 Neustadt a.d. Waldnaab'));
+      expect(text, contains('🔗 https://zum-waldhauser.de/'));
+    });
+
+    test('Begleittext: Einzeltag, Jahreswechsel, ohne Adresse', () {
+      final einzeltag = ZoiglEvent.fromCsvLine(
+        '2027-12-31;2027-12-31;31.12.;Fr;Beim Deinzer;Plößberg;',
+      );
+      final text = icsBegleittext(einzeltag);
+      expect(text, contains('📅 Fr 31.12.2027'));
+      expect(text, contains('📍 Plößberg'));
+      expect(text, isNot(contains('🔗')));
+      final jahreswechsel = ZoiglEvent.fromCsvLine(
+        '2027-12-30;2028-01-02;30.12.-02.01.;Do - So;Teicher;Neuhaus;',
+      );
+      expect(
+        icsBegleittext(jahreswechsel),
+        contains('📅 Do 30.12.2027 – So 02.01.2028'),
+      );
+    });
+  });
 }
+
+int utf8Laenge(String s) => const Utf8Encoder().convert(s).length;

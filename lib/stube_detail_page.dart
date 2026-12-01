@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:share_plus/share_plus.dart';
 
+import 'ics.dart';
 import 'main.dart';
 
 /// Detailseite einer Zoiglstube: Ort, Homepage, Karte und alle Termine.
@@ -307,9 +311,68 @@ class _ZoiglStubeDetailPageState extends State<ZoiglStubeDetailPage> {
                 ),
               ),
             ],
+            if (!e.endsBefore(now))
+              Align(
+                alignment: Alignment.centerRight,
+                child: Builder(
+                  // Eigener Context: Position des Knopfs für das Teilen-Menü
+                  builder: (buttonContext) => TextButton.icon(
+                    onPressed: () => _exportiereTermin(buttonContext, e),
+                    icon: const Icon(Icons.event_available, size: 18),
+                    label: const Text('In Kalender'),
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
     );
+  }
+
+  /// Teilt den Termin als .ics-Datei (z. B. an Kalender, Mail, Messenger).
+  Future<void> _exportiereTermin(BuildContext context, ZoiglEvent e) async {
+    final ics = buildIcs(
+      e,
+      adresse: widget.adresse,
+      homepage: widget.homepage,
+      position: widget.position,
+    );
+    final name = icsDateiname(e);
+    final box = context.findRenderObject() as RenderBox?;
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              utf8.encode(ics),
+              mimeType: 'text/calendar',
+              name: name,
+            ),
+          ],
+          fileNameOverrides: [name],
+          subject: 'Zoigl: ${e.zoiglstube} (${e.ort})',
+          // Lesbare Kurzinfo für Messenger, auch ohne die Datei zu öffnen
+          text: icsBegleittext(
+            e,
+            adresse: widget.adresse,
+            homepage: widget.homepage,
+          ),
+          // Nötig auf dem iPad, sonst stürzt das Teilen-Menü ab
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
+    } catch (err) {
+      debugPrint('Kalenderexport fehlgeschlagen: $err');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Termin konnte nicht exportiert werden.')),
+        );
+      }
+    }
   }
 }

@@ -19,6 +19,7 @@ NAMEN = {
     'Kramer Wolf': 'Kramer-Wolf',
     'Käckn': "Käck'n",
     'Zum Roudn': "Zum Roud'n",
+    'Lugert': 'Zoiglstube Lugert',
 }
 # Einträge ohne echten Ort (Karte/Ortsfilter brauchen einen Ort)
 OHNE_ORT = {'Nähere Infos folgen!'}

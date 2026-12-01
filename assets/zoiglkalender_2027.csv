@@ -4,7 +4,7 @@
 2027-01-02;2027-01-05;02.01.-05.01.;Sa - Di;Kramer-Wolf;Falkenberg;;Freitag - Sonntag ab 11 Uhr
 2027-01-02;2027-01-05;02.01.-05.01.;Sa - Di;Käck'n;Neuhaus;;Freitag und Montag ab 14.00 Uhr, Samstag und Sonntag ab 10.00 Uhr
 2027-01-05;2027-01-05;05.01.;Di;Zum Waldhauser;Neustadt/WN;Stärke antrinken;ab 11:00 Uhr
-2027-01-05;2027-01-11;05.01.-11.01.;Di - Mo;Lugert;Mitterteich;
+2027-01-05;2027-01-11;05.01.-11.01.;Di - Mo;Zoiglstube Lugert;Mitterteich;
 2027-01-06;2027-01-06;06.01.;Mi;Zoiglstube Hofner;Konnersreuth;Stirktrinken;ab 10 Uhr
 2027-01-06;2027-01-06;06.01.;Mi;Zum Vinzenz;Hammerles;
 2027-01-06;2027-01-11;06.01.-11.01.;Mi - Mo;Teicher;Neuhaus;;Täglich ab 10:00 Uhr
@@ -48,7 +48,7 @@
 2027-02-12;2027-02-15;12.02.-15.02.;Fr - Mo;Zoiglstub'n Fichtenschacht;Wiesau;
 2027-02-12;2027-02-15;12.02.-15.02.;Fr - Mo;Zum Vinzenz;Hammerles;
 2027-02-12;2027-02-16;12.02.-16.02.;Fr - Di;Zum Waldhauser;Neustadt/WN;;ab 11:00 Uhr
-2027-02-12;2027-02-17;12.02.-17.02.;Fr - Mi;Lugert;Mitterteich;
+2027-02-12;2027-02-17;12.02.-17.02.;Fr - Mi;Zoiglstube Lugert;Mitterteich;
 2027-02-18;2027-02-19;18.02.-19.02.;Do - Fr;Gasthaus Lober - Zur Wirti;Burkhardsreuth;
 2027-02-18;2027-02-21;18.02.-21.02.;Do - So;Brauhaus;Waldershof;;Do. und So. 17–23 Uhr, Fr. und Sa. 17–24 Uhr
 2027-02-19;2027-02-21;19.02.-21.02.;Fr - So;Mutzi's Zoiglstube;Nabburg;
@@ -181,7 +181,7 @@
 2027-06-25;2027-06-28;25.06.-28.06.;Fr - Mo;Hammerer;Tirschenreuth;
 2027-06-25;2027-06-28;25.06.-28.06.;Fr - Mo;Kramer-Wolf;Falkenberg;;Freitag - Sonntag ab 11 Uhr
 2027-06-25;2027-06-28;25.06.-28.06.;Fr - Mo;Teicher;Neuhaus;;Täglich ab 10:00 Uhr
-2027-06-25;2027-06-30;25.06.-30.06.;Fr - Mi;Lugert;Mitterteich;
+2027-06-25;2027-06-30;25.06.-30.06.;Fr - Mi;Zoiglstube Lugert;Mitterteich;
 2027-06-26;2027-06-27;26.06.-27.06.;Sa - So;Beim Deinzer;Plößberg;
 2027-07-01;2027-07-02;01.07.-02.07.;Do - Fr;Zum Lohbinder;Trausnitz;
 2027-07-01;2027-07-05;01.07.-05.07.;Do - Mo;Zoiglstub'n Fichtenschacht;Wiesau;
@@ -199,7 +199,7 @@
 2027-07-15;2027-07-16;15.07.-16.07.;Do - Fr;Gasthaus Lober - Zur Wirti;Burkhardsreuth;
 2027-07-16;2027-07-18;16.07.-18.07.;Fr - So;Zum Binnerlindl;Kohlberg;
 2027-07-16;2027-07-19;16.07.-19.07.;Fr - Mo;Käck'n;Neuhaus;;Freitag und Montag ab 14.00 Uhr, Samstag und Sonntag ab 10.00 Uhr
-2027-07-16;2027-07-21;16.07.-21.07.;Fr - Mi;Lugert;Mitterteich;
+2027-07-16;2027-07-21;16.07.-21.07.;Fr - Mi;Zoiglstube Lugert;Mitterteich;
 2027-07-17;2027-07-17;17.07.;Sa;Zum Waldhauser;Neustadt/WN;Bürgerfest Neustadt;ab 11:00 Uhr
 2027-07-17;2027-07-19;17.07.-19.07.;Sa - Mo;Hafnerkarl;Falkenberg;;Freitag ab 14.00 Uhr, Samstag und Sonntag ab 10.00 Uhr und Montag ab 17.00 Uhr
 2027-07-23;2027-07-25;23.07.-25.07.;Fr - So;Mutzi's Zoiglstube;Nabburg;
@@ -225,7 +225,7 @@
 2027-08-12;2027-08-15;12.08.-15.08.;Do - So;Brauhaus;Waldershof;;Do. und So. 17–23 Uhr, Fr. und Sa. 17–24 Uhr
 2027-08-13;2027-08-16;13.08.-16.08.;Fr - Mo;Käck'n;Neuhaus;;Freitag und Montag ab 14.00 Uhr, Samstag und Sonntag ab 10.00 Uhr
 2027-08-13;2027-08-16;13.08.-16.08.;Fr - Mo;Zum Vinzenz;Hammerles;
-2027-08-13;2027-08-18;13.08.-18.08.;Fr - Mi;Lugert;Mitterteich;
+2027-08-13;2027-08-18;13.08.-18.08.;Fr - Mi;Zoiglstube Lugert;Mitterteich;
 2027-08-19;2027-08-20;19.08.-20.08.;Do - Fr;Gasthaus Lober - Zur Wirti;Burkhardsreuth;
 2027-08-19;2027-08-23;19.08.-23.08.;Do - Mo;Zoiglstub'n Fichtenschacht;Wiesau;
 2027-08-20;2027-08-23;20.08.-23.08.;Fr - Mo;Beim Gutbauern;Plößberg;
@@ -253,7 +253,7 @@
 2027-09-10;2027-09-13;10.09.-13.09.;Fr - Mo;Zum Rechersimer;Reuth b. Erbendorf;
 2027-09-10;2027-09-13;10.09.-13.09.;Fr - Mo;Zum Vinzenz;Hammerles;
 2027-09-10;2027-09-14;10.09.-14.09.;Fr - Di;Zum Waldhauser;Neustadt/WN;;ab 11:00 Uhr
-2027-09-12;2027-09-12;12.09.;So;Lugert;Mitterteich;
+2027-09-12;2027-09-12;12.09.;So;Zoiglstube Lugert;Mitterteich;
 2027-09-16;2027-09-17;16.09.-17.09.;Do - Fr;Gasthaus Lober - Zur Wirti;Burkhardsreuth;
 2027-09-16;2027-09-20;16.09.-20.09.;Do - Mo;Zoiglstub'n Fichtenschacht;Wiesau;
 2027-09-17;2027-09-19;17.09.-19.09.;Fr - So;Mutzi's Zoiglstube;Nabburg;
@@ -302,7 +302,7 @@
 2027-10-29;2027-11-01;29.10.-01.11.;Fr - Mo;Fiedlschneider;Windischeschenbach;;Fr. und Mo. 15–23 Uhr, Sa. und So. 14–23 Uhr
 2027-10-29;2027-11-01;29.10.-01.11.;Fr - Mo;Schafferhof;Neuhaus;;Freitag & Montag ab 14 Uhr, Samstag & Sonn- und Feiertag ab 10 Uhr
 2027-10-29;2027-11-01;29.10.-01.11.;Fr - Mo;Schoilmichl;Neuhaus;;Täglich ab 10:00 Uhr
-2027-10-29;2027-11-03;29.10.-03.11.;Fr - Mi;Lugert;Mitterteich;
+2027-10-29;2027-11-03;29.10.-03.11.;Fr - Mi;Zoiglstube Lugert;Mitterteich;
 2027-11-04;2027-11-07;04.11.-07.11.;Do - So;Brauhaus;Waldershof;;Do. und So. 17–23 Uhr, Fr. und Sa. 17–24 Uhr
 2027-11-05;2027-11-06;05.11.-06.11.;Fr - Sa;Winkler Zoiglstube;Amberg;;voraussichtlich (noch nicht bestätigt): Fr. ab 18 Uhr, Sa. ab 15:30 Uhr
 2027-11-05;2027-11-07;05.11.-07.11.;Fr - So;Zoiglstube Hofner;Konnersreuth;;Fr. ab 17 Uhr, Sa. ab 16 Uhr, So. ab 10 Uhr
