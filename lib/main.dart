@@ -133,6 +133,14 @@ Map<String, StubeInfo> parseStuben(String rawCsv) {
   return result;
 }
 
+/// Aktueller Zeitpunkt. Für Store-Screenshots lässt er sich beim Bauen
+/// festlegen, z. B. `--dart-define=ZOIGL_HEUTE=2026-12-04T15:00:00`;
+/// ohne diese Angabe gilt immer die echte Uhrzeit.
+DateTime jetzt() {
+  const fest = String.fromEnvironment('ZOIGL_HEUTE');
+  return fest.isEmpty ? DateTime.now() : DateTime.parse(fest);
+}
+
 String stubenKey(String zoiglstube, String ort) => '$zoiglstube|$ort';
 
 /// Link zur Routenplanung nach [ziel]: Apple Karten auf iOS/macOS,
@@ -325,7 +333,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
   }
 
   void _applyFilters() {
-    final now = DateTime.now();
+    final now = jetzt();
     final today = DateTime(now.year, now.month, now.day);
     setState(() {
       _filteredEvents = _allEvents.where((event) {
@@ -351,7 +359,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
         }
 
         if (_onlyOpenToday) {
-          if (!event.isOpenOn(DateTime.now())) return false;
+          if (!event.isOpenOn(jetzt())) return false;
         }
 
         if (_onlyFavorites) {
@@ -364,7 +372,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
   }
 
   Future<void> _pickDate() async {
-    final now = DateTime.now();
+    final now = jetzt();
     // Auswahlbereich ergibt sich aus den geladenen Terminen.
     var first = DateTime(now.year, 1, 1);
     var last = DateTime(now.year, 12, 31);
@@ -938,7 +946,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
   /// [onFavoriteChanged] wird nach dem Umschalten eines Favoriten aufgerufen,
   /// z. B. um ein Bottom Sheet mit eigenem State neu zu zeichnen.
   Widget _buildEventCard(ZoiglEvent event, {VoidCallback? onFavoriteChanged}) {
-    final isOpenNow = event.isOpenOn(DateTime.now());
+    final isOpenNow = event.isOpenOn(jetzt());
     final isFav = _favoriteStuben.contains(event.zoiglstube);
 
     return Card(
@@ -1059,7 +1067,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
                       Flexible(
                         child: Text(
                           // Jahr nur anzeigen, wenn es nicht das aktuelle ist
-                          event.datumBis.year == DateTime.now().year
+                          event.datumBis.year == jetzt().year
                               ? '${event.zeitraum} (${event.wochentage})'
                               : '${event.zeitraum}${event.datumBis.year} '
                                     '(${event.wochentage})',
@@ -1139,7 +1147,7 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
       final coords = kOrtCoordinates[ort];
       if (coords == null) return;
 
-      final hasOpenToday = ortEvents.any((e) => e.isOpenOn(DateTime.now()));
+      final hasOpenToday = ortEvents.any((e) => e.isOpenOn(jetzt()));
       final hasFavorite = ortEvents.any(
         (e) => _favoriteStuben.contains(e.zoiglstube),
       );

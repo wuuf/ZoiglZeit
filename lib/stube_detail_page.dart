@@ -51,7 +51,7 @@ class _ZoiglStubeDetailPageState extends State<ZoiglStubeDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
+    final now = jetzt();
     final today = DateTime(now.year, now.month, now.day);
     final kommend = widget.termine.where((e) => !e.endsBefore(today)).toList()
       ..sort((a, b) => a.datumVon.compareTo(b.datumVon));
