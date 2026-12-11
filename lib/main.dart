@@ -1252,8 +1252,11 @@ class _ZoiglHomePageState extends State<ZoiglHomePage> {
             ),
             MarkerLayer(markers: markers),
             // Pflichtangabe laut OSM-Lizenz (ODbL) – dauerhaft sichtbar
-            const SimpleAttributionWidget(
-              source: Text('OpenStreetMap contributors'),
+            SafeArea(
+              child: SimpleAttributionLayer.singleLink(
+                text: '© OpenStreetMap contributors',
+                backgroundColor: Theme.of(context).colorScheme.surface,
+              ),
             ),
           ],
         ),

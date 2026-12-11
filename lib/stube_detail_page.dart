@@ -183,8 +183,9 @@ class _ZoiglStubeDetailPageState extends State<ZoiglStubeDetailPage> {
                           ),
                         ],
                       ),
-                      const SimpleAttributionWidget(
-                        source: Text('OpenStreetMap contributors'),
+                      SimpleAttributionLayer.singleLink(
+                        text: '© OpenStreetMap contributors',
+                        backgroundColor: Theme.of(context).colorScheme.surface,
                       ),
                     ],
                   ),
@@ -370,7 +371,9 @@ class _ZoiglStubeDetailPageState extends State<ZoiglStubeDetailPage> {
       debugPrint('Kalenderexport fehlgeschlagen: $err');
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Termin konnte nicht exportiert werden.')),
+          const SnackBar(
+            content: Text('Termin konnte nicht exportiert werden.'),
+          ),
         );
       }
     }
